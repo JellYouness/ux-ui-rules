@@ -45,6 +45,11 @@ Unless a rule says Must, treat it as Prefer.
 - **Sticky action bar.** On long product or checkout pages, keep the main action (and price, where relevant) in a sticky bar that stays reachable while scrolling, instead of forcing a scroll back to find it. [S9]
 - **Live preview.** When a choice changes how something looks or is configured, show the result updating live as the user chooses, instead of making them submit to see it. [S9]
 - **Recently viewed.** Where users browse many items, offer a recently viewed list so they can get back to something they already looked at without searching again. [S9]
+- **Toast timer pauses on hover.** Hovering or focusing a toast pauses its auto-dismiss timer, so it cannot vanish while the user is reading or reaching for it. [S14]
+- **Toast duration scales with length.** Give longer toast text more time on screen, in proportion to how long it takes to read, instead of one fixed duration for every message. [S14]
+- **Stack toasts, fan out on hover.** When several toasts arrive at once, stack them compactly and fan them out on hover, instead of covering the screen with a column of notifications. [S14]
+- **Dedupe repeated toasts.** If the same toast fires repeatedly, show it once with a count instead of spawning a new copy each time. [S14]
+- **Error toasts stay until dismissed.** Error toasts do not auto-dismiss; they stay until the user closes them, so an important failure is never missed. [S14]
 
 ## Buttons: optical padding
 
