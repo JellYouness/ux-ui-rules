@@ -33,6 +33,7 @@ Unless a rule says Must, treat it as Prefer.
 - **Tinted neutrals.** Mix a touch of the brand color into flat grays instead of using pure neutral gray everywhere. [S6]
 - **Text over photos.** Put a dark scrim, usually fading up from the bottom, behind white headlines over photos so the text stays readable. [S6]
 - **Dark mode depth.** Show depth in dark mode with lighter surfaces, lifting a sheet one shade above its backdrop, because shadows barely register on dark backgrounds. [S2, S6]
+- **Solid drawing.** Give flat elements a sense of depth and volume, through shading, layering, or how they respond to interaction, instead of leaving them weightless. [S10]
 
 ## Components and interaction
 
@@ -110,23 +111,25 @@ Unless a rule says Must, treat it as Prefer.
 
 ## Interaction principles
 
-- **Fitts's law.** Make important targets big and close. A full-width primary button beats a tiny distant target. [S1]
-- **Hick's law.** Fewer choices means faster decisions. Trim menus to the options people actually need instead of listing everything. [S1]
-- **Doherty threshold.** Respond to user actions in under 400ms, optimistically if the server is slower, so the interface never feels like it is waiting. [S1]
+- **Fitts's law.** Make important targets big and close. A full-width primary button beats a tiny distant target. [S1, S10]
+- **Hick's law.** Fewer choices means faster decisions. Trim menus to the options people actually need instead of listing everything. [S1, S10]
+- **Doherty threshold.** Respond to user actions in under 400ms, optimistically if the server is slower, so the interface never feels like it is waiting. [S1, S10]
 - **Stage the focus.** When a dialog opens, dim or push back everything behind it so only one thing asks for attention. [S1]
+- **Von Restorff effect.** The one item that looks different from the rest is the one people notice and remember. Make the important thing distinct, and do not make everything distinct or nothing stands out. [S10]
+- **Peak-end rule.** People judge an experience by its best moment and how it ends, so invest in the peak and make the final step feel complete and satisfying. [S10]
 
 ## Motion and micro-interactions
 
-- **Fast UI motion.** Keep UI animations under 300ms. A 180ms select feels faster than a 400ms one. [S4]
-- **Entrances.** Enter from a slight scale down (0.95 to 0.97) with opacity 0. Never enter from scale 0. [S3, S4]
+- **Fast UI motion.** Keep UI animations under 300ms; dropdowns around 250ms. A 180ms select feels faster than a 400ms one. [S4, S10, S11]
+- **Entrances.** Enter from a slight scale down (0.95 to 0.97) with opacity 0. Start popovers at 0.95, never from scale 0. [S3, S4, S11]
 - **Button press.** Scale buttons to 0.97 while pressed, for example `button:active { scale: 0.97 }` with `transition: scale 150ms ease-out`. [S3, S4]
-- **Easing by direction.** Things entering or leaving use ease-out, never ease-in. Things moving within the screen use ease-in-out. [S4]
+- **Easing by direction (slow in, slow out).** Things entering or leaving use ease-out, never ease-in. Things moving within the screen use ease-in-out, easing at both ends so movement looks natural instead of robotic. [S4, S10, S11]
 - **Custom easing curves.** Prefer a custom curve such as `cubic-bezier(0.645, 0.045, 0.355, 1)` over the built-in CSS easings. [S4]
 - **Animate transform only.** Animate `transform`, never `top` or `left`, so the browser does not repaint every frame. [S3]
 - **GPU hint for shaky motion.** Add `will-change: transform` to elements whose animation stutters, so they stay on the GPU. Apply it to the animating element, not broadly. [S4]
 - **Directional steppers.** Slide the next step in from the direction of travel instead of crossfading, so forward and back feel different. [S3]
 - **Smooth accordions.** Enable `interpolate-size: allow-keywords` on `:root` so `height: auto` can animate smoothly in accordions. [S3]
-- **Popover origin.** Set a popover's `transform-origin` to the button that opens it, so it grows out of its trigger. Radix and Base UI expose a CSS variable for this. [S4]
+- **Origin awareness.** Things grow out of where they were clicked or tapped, not from an arbitrary center. Set a popover's `transform-origin` to the button that opens it, so it grows out of its trigger. Radix and Base UI expose a CSS variable for this. [S4, S10]
 - **Tooltip delay once.** Delay only the first tooltip. Once one tooltip is open, show neighboring tooltips instantly, with no delay and no animation. [S3, S4]
 - **No animation for keyboard movement.** Do not animate anything the arrow keys move, such as list or menu highlight movement. [S4]
 - **Skip hover animation on frequent controls.** Things people use all day get no hover animation. [S4]
@@ -134,21 +137,29 @@ Unless a rule says Must, treat it as Prefer.
 - **Hover only where hover exists.** Put hover effects inside `@media (hover: hover) and (pointer: fine)` so touch screens do not get stuck hover states. [S4]
 - **Theme switch without transitions.** Disable transitions while the theme changes, for example `.theme-switching * { transition: none !important }`, so colors snap together instead of crossfading unevenly. [S3]
 - **Blur-assisted crossfades.** When a crossfade still feels off, add about 2px of `filter: blur()` during it. For icon swaps, blur the outgoing icon as it fades, around `blur(4px)`. [S1, S2, S4]
-- **Stagger groups.** Stagger a group of entering items, for example Motion's `stagger(0.07)`, instead of animating them all as one block. [S4]
+- **Stagger groups.** Stagger a group of entering items such as list rows, for example Motion's `stagger(0.07)`, bringing them in one after another instead of animating them all in unison as one block. [S4, S10, S11]
 - **Instant swap layout.** When swapping one element for another, let the new one take its place right away, for example AnimatePresence `mode="popLayout"`, instead of waiting for the old one to leave. [S4]
-- **Arced travel.** Move traveling elements along an arc, not a straight line. At the arc's peak, scale up to about 1.3 and grow the shadow, then settle back. [S4]
+- **Arced travel.** Move traveling elements along an arc, not a straight line. At the arc's peak, scale up to about 1.3 and grow the shadow, then settle back. [S4, S10, S11]
 - **Rolling numbers.** Roll changing digits like an odometer instead of swapping them instantly. [S4]
 - **Spring handoff on release.** On release of a flick or drag, hand off to a spring that keeps the release velocity, for example `animate(y, 0, { type: "spring", duration: 0.5, bounce: 0, velocity })`, instead of a fixed-duration transition. [S3]
 
 - **Pulse to confirm.** Confirm success with a small drawn check plus a pulse on the control itself, instead of instantly swapping its content. [S1]
 - **Expand the same element.** Grow a card into its detail view as the same object instead of replacing it with a disconnected screen, so the user keeps their place. [S1]
 - **Reveal with masks.** Reveal images and cards with a mask wipe rather than a plain fade when the reveal should feel deliberate. [S1]
-- **Frequency of use.** The more often something is used, the less it should animate. Daily tools such as a command palette open instantly. [S1, S4]
+- **Frequency of use.** The more often something is used, the less it should animate. Daily tools such as a command palette open instantly. [S1, S4, S10]
+- **Exaggeration.** Exaggerate feedback at key moments so the moment lands, for example a bigger confirmation pulse than strict realism would suggest. Save it for moments that matter. [S10]
+- **Squash and stretch.** Let things squish slightly on impact and stretch in motion, so they feel physical instead of rigid. [S10, S11]
+- **Anticipation.** Add a small wind-up before a motion, signalling what is about to happen, instead of starting the main movement cold. [S10, S11]
+- **Follow-through.** Let details keep moving a beat after the main element stops, instead of everything freezing at once. [S10, S11]
+- **Secondary action.** Add a small supporting flourish that backs up the main action without competing with it. [S10]
+- **Interruptible motion.** Let people change their mind mid-animation, for example cancelling a button press by moving off it, instead of locking them in until the animation finishes. [S10]
+- **Exits shorter than entrances.** Make exit animations shorter than the matching entrance, so dismissing something feels snappy and gets out of the way. [S11]
+- **No bounce on everyday UI.** Keep routine dialogs and controls crisp with ease-out instead of a bouncy spring. Save bounce for rare, playful moments. [S11]
 
 ## Carousels and drag
 
 - **Edge fade.** Fade carousel edges with a mask, for example `mask: linear-gradient(90deg, transparent, black 15% 85%, transparent)`, to signal more content off-screen. [S2]
-- **Overscroll resistance.** Past either end of a carousel, add resistance that grows the further the user pulls, then spring back on release. [S1, S3]
+- **Overscroll resistance (rubber banding).** Past either end of a carousel or scroll area, add resistance that grows the further the user pulls, stretching past the end, then spring back on release. [S1, S3, S10]
 
 ## Accessibility and responsive behavior
 

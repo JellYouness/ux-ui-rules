@@ -14,3 +14,5 @@ Keep entries short. Restate tips in our own words instead of storing transcripts
 | S7 | 2026-12-21 | @ariakitjs | https://www.instagram.com/reel/DgQdaYhCFeA/ | Pill button optical padding formula | Done. Marked important by Youness, stored as a Must rule |
 | S8 | 2026-12-21 | @ariakitjs | https://www.instagram.com/reel/DgbZ9n4ResX/ | 3 steps for derived button padding | Done |
 | S9 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/Dg5dwfkizu0/ | 10 design tips from the caption list, 1 merged with S6 | Done. Spoken audio not transcribed |
+| S10 | 2026-12-21 | @bendoescareer | https://www.instagram.com/reel/Df7ehKURrLy/ | 19 animation/UX terms from the caption list, 10 merged with existing rules | Done. Spoken audio not transcribed |
+| S11 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/DgJO_e6tVkF/ | 10 design tips from the on-screen list, 8 merged with existing rules | Done. Spoken audio not transcribed |
