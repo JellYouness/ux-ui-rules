@@ -7,6 +7,7 @@ Unless a rule says Must, treat it as Prefer.
 
 ## Layout, spacing, and optical alignment
 
+- **Few alignment lines.** Count the distinct lines elements align to on a screen, then move elements onto lines that already exist instead of creating new ones. Fewer alignment lines read as calmer and more organized, even when nothing is added or removed. The example sidebar dropped from 6 lines to 3. Applies to sidebars, navbars, and settings pages. [S15]
 - **Concentric corners.** For a rounded element nested inside another, set the inner radius to the outer radius minus the gap or padding between them, so the curves stay parallel. [S2, S6]
 - **Optical centering.** Center shapes by how they look, not by their bounding box. Nudge a play triangle slightly right until it looks centered in its circle. [S6]
 - **Optical overshoot.** Let a round shape extend slightly past a flat shape of the same nominal size, so both read as the same size. [S6]
