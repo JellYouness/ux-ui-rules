@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- 90 rules from 11 sources. Added S10 (@bendoescareer, 19 animation/UX terms: 9 new, 10 merged) and S11 (@theecommguy, 10 tips: 2 new, 8 merged).
+- 94 rules from 12 sources. Added S10 (@bendoescareer, 19 animation/UX terms: 9 new, 10 merged), S11 (@theecommguy, 10 tips: 2 new, 8 merged), and S12 (@shiv.remastered, 6 perceived-performance tips: 4 new, 2 merged).
 
 ## 0.1.0 — 2026-12-21
 

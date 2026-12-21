@@ -16,3 +16,4 @@ Keep entries short. Restate tips in our own words instead of storing transcripts
 | S9 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/Dg5dwfkizu0/ | 10 design tips from the caption list, 1 merged with S6 | Done. Spoken audio not transcribed |
 | S10 | 2026-12-21 | @bendoescareer | https://www.instagram.com/reel/Df7ehKURrLy/ | 19 animation/UX terms from the caption list, 10 merged with existing rules | Done. Spoken audio not transcribed |
 | S11 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/DgJO_e6tVkF/ | 10 design tips from the on-screen list, 8 merged with existing rules | Done. Spoken audio not transcribed |
+| S12 | 2026-12-21 | @shiv.remastered | https://www.instagram.com/reel/DhBXxKSK4Vs/ | 6 perceived-performance tips from the caption list, 2 merged with existing rules | Done. Spoken audio not transcribed |

@@ -113,16 +113,20 @@ Unless a rule says Must, treat it as Prefer.
 
 - **Fitts's law.** Make important targets big and close. A full-width primary button beats a tiny distant target. [S1, S10]
 - **Hick's law.** Fewer choices means faster decisions. Trim menus to the options people actually need instead of listing everything. [S1, S10]
-- **Doherty threshold.** Respond to user actions in under 400ms, optimistically if the server is slower, so the interface never feels like it is waiting. [S1, S10]
+- **Doherty threshold / optimistic UI.** Respond to user actions in under 400ms, optimistically if the server is slower, so the interface never feels like it is waiting. Fill the heart before the server answers, and roll back visibly if it fails. [S1, S10, S12]
 - **Stage the focus.** When a dialog opens, dim or push back everything behind it so only one thing asks for attention. [S1]
 - **Von Restorff effect.** The one item that looks different from the rest is the one people notice and remember. Make the important thing distinct, and do not make everything distinct or nothing stands out. [S10]
 - **Peak-end rule.** People judge an experience by its best moment and how it ends, so invest in the peak and make the final step feel complete and satisfying. [S10]
+- **Skeleton screens over spinners.** While content loads, show a skeleton in the shape of the coming layout instead of a spinner, so the wait feels shorter and the page does not jump when content arrives. [S12]
+- **Reserve image space.** Reserve each image's space up front, for example with `aspect-ratio`, so text and controls do not jump around as images load. [S12]
+- **Blur-up images.** Show a blurred low-resolution version of an image first and sharpen it as the full image loads, instead of leaving an empty gap. [S12]
+- **Update the part, not the page.** When something changes, update just that list or region in place instead of reloading the whole page and losing the user's place. [S12]
 
 ## Motion and micro-interactions
 
 - **Fast UI motion.** Keep UI animations under 300ms; dropdowns around 250ms. A 180ms select feels faster than a 400ms one. [S4, S10, S11]
 - **Entrances.** Enter from a slight scale down (0.95 to 0.97) with opacity 0. Start popovers at 0.95, never from scale 0. [S3, S4, S11]
-- **Button press.** Scale buttons to 0.97 while pressed, for example `button:active { scale: 0.97 }` with `transition: scale 150ms ease-out`. [S3, S4]
+- **Button press.** React the moment a button is tapped: scale it to 0.97 while pressed, for example `button:active { scale: 0.97 }` with `transition: scale 150ms ease-out`, instead of waiting for the action to complete. [S3, S4, S12]
 - **Easing by direction (slow in, slow out).** Things entering or leaving use ease-out, never ease-in. Things moving within the screen use ease-in-out, easing at both ends so movement looks natural instead of robotic. [S4, S10, S11]
 - **Custom easing curves.** Prefer a custom curve such as `cubic-bezier(0.645, 0.045, 0.355, 1)` over the built-in CSS easings. [S4]
 - **Animate transform only.** Animate `transform`, never `top` or `left`, so the browser does not repaint every frame. [S3]
