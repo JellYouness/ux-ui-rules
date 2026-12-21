@@ -1,0 +1,16 @@
+# Sources
+
+Every reel, video, screenshot, or article Youness sends for this skill, and what was taken from it.
+Keep entries short. Restate tips in our own words instead of storing transcripts or captions.
+
+| ID | Date added | Creator | Link | Rules extracted | Status |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 2026-12-21 | @li.on.ai | https://www.instagram.com/reel/Dg3ckdaxcyZ/ | 10 design tips from the video demos and on-screen text | Done. Spoken audio not transcribed |
+| S2 | 2026-12-21 | @charles.unemployed | https://www.instagram.com/reel/DfxOhZmyLXz/ | 9 design rules from the caption list | Done. Last caption item excluded at Youness's request |
+| S3 | 2026-12-21 | @charles.unemployed | https://www.instagram.com/reel/Df2jIVJxcTM/ | 10 animation rules from the caption list | Done |
+| S4 | 2026-12-21 | @charles.unemployed | https://www.instagram.com/p/DgQVS1SR235/ | 20 animation rules from the caption list, 3 merged with S3 | Done |
+| S5 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/DgWIRkYtR2T/ | 10 UX/UI tips from the video demos and on-screen text | Done. Spoken audio not transcribed |
+| S6 | 2026-12-21 | @ali.builds.things | https://www.instagram.com/reel/Dg_mmbZTEza/ | 18 visual UX fixes from the caption list, 3 merged with S2 | Done |
+| S7 | 2026-12-21 | @ariakitjs | https://www.instagram.com/reel/DgQdaYhCFeA/ | Pill button optical padding formula | Done. Marked important by Youness, stored as a Must rule |
+| S8 | 2026-12-21 | @ariakitjs | https://www.instagram.com/reel/DgbZ9n4ResX/ | 3 steps for derived button padding | Done |
+| S9 | 2026-12-21 | @theecommguy | https://www.instagram.com/reel/Dg5dwfkizu0/ | 10 design tips from the caption list, 1 merged with S6 | Done. Spoken audio not transcribed |
