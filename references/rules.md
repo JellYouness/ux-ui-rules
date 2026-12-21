@@ -115,12 +115,14 @@ Unless a rule says Must, treat it as Prefer.
 - **Hick's law.** Fewer choices means faster decisions. Trim menus to the options people actually need instead of listing everything. [S1, S10]
 - **Doherty threshold / optimistic UI.** Respond to user actions in under 400ms, optimistically if the server is slower, so the interface never feels like it is waiting. Fill the heart before the server answers, and roll back visibly if it fails. [S1, S10, S12]
 - **Stage the focus.** When a dialog opens, dim or push back everything behind it so only one thing asks for attention. [S1]
-- **Von Restorff effect.** The one item that looks different from the rest is the one people notice and remember. Make the important thing distinct, and do not make everything distinct or nothing stands out. [S10]
-- **Peak-end rule.** People judge an experience by its best moment and how it ends, so invest in the peak and make the final step feel complete and satisfying. [S10]
-- **Skeleton screens over spinners.** While content loads, show a skeleton in the shape of the coming layout instead of a spinner, so the wait feels shorter and the page does not jump when content arrives. [S12]
-- **Reserve image space.** Reserve each image's space up front, for example with `aspect-ratio`, so text and controls do not jump around as images load. [S12]
+- **Von Restorff effect.** The one item that looks different from the rest is the one people notice and remember. Make the important thing distinct, and do not make everything distinct or nothing stands out. [S10, S13]
+- **Peak-end rule.** People judge an experience by its best moment and how it ends, so invest in the peak and make the final step feel complete and satisfying. [S10, S13]
+- **Skeleton screens over spinners.** While content loads, show a skeleton in the shape of the coming layout instead of a spinner, so the wait feels shorter and the page does not jump when content arrives. [S12, S13]
+- **Layout stability / reserve space.** Reserve space up front for images and late-loading content, for example with `aspect-ratio`, so text and controls do not jump around as things load. [S12, S13]
 - **Blur-up images.** Show a blurred low-resolution version of an image first and sharpen it as the full image loads, instead of leaving an empty gap. [S12]
 - **Update the part, not the page.** When something changes, update just that list or region in place instead of reloading the whole page and losing the user's place. [S12]
+- **Undo over confirmation.** Prefer an undo option after an action, for example a toast with Undo after deleting, over a confirmation dialog before it, so people can move fast and still recover from mistakes. [S13]
+- **Labour illusion.** When work takes a moment, show it happening, for example the steps being checked or results being gathered, instead of an unexplained wait, so the result feels earned and trustworthy. Do not fake a long wait for instant work. [S13]
 
 ## Motion and micro-interactions
 
