@@ -2,7 +2,7 @@
 
 A personal UX/UI rulebook as a portable agent skill, built from design tips collected from Instagram reels and restated as testable rules. The same skill works in Claude Code, Codex, and other agents that support the SKILL.md format.
 
-The rules cover layout and optical alignment, typography, color, components, button padding, forms and flows, interaction principles, motion, carousels and drag, and accessibility. See [references/rules.md](references/rules.md) for the rulebook and [references/sources.md](references/sources.md) for where each rule came from.
+The rules cover layout and optical alignment, typography, color, components, button padding, forms and flows, interaction principles, motion, carousels and drag, and accessibility. See [references/rules.md](references/rules.md) for the rulebook, [references/examples.md](references/examples.md) for the reason and examples behind each rule, and [references/sources.md](references/sources.md) for where each rule came from.
 
 ## Install once, update everywhere
 
@@ -39,4 +39,4 @@ cd ~/skills/ux-ui-rules && git pull
 
 That is the whole update. Because each agent's skills folder links to this one clone, Claude Code and Codex both see the new rules on their next run. Do not copy the folder into each agent, because copies go stale and each one then needs updating by hand.
 
-New rules are added by committing changes to `references/rules.md` and `references/sources.md`, then pushing. Anyone who installed with the clone-and-link method gets them with one `git pull`. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+New rules are added by committing changes to `references/rules.md`, `references/examples.md`, and `references/sources.md`, then pushing. Anyone who installed with the clone-and-link method gets them with one `git pull`. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.

@@ -21,3 +21,4 @@ Keep entries short. Restate tips in our own words instead of storing transcripts
 | S14 | 2026-12-21 | @shiv.remastered | https://www.instagram.com/reel/DhNSSvxM0gA/ | 5 toast notification rules from the caption list | Done. Spoken audio not transcribed |
 | S15 | 2026-12-21 | @charles.unemployed | https://www.instagram.com/reel/DhGbfABxDmw/ | 1 alignment-lines rule from the caption | Done. Spoken audio not transcribed |
 | S16 | 2026-12-21 | @luiginunesbiz | https://www.instagram.com/reel/DhNy1i0hlep/ | 3 form fixes from the video, 1 merged with existing rules | Done |
+| S17 | 2026-12-22 | Claude review, approved by Youness | https://www.w3.org/TR/WCAG22/ (accessibility thresholds only) | 6 new rules for missing basics, 4 existing rules raised to Must, clashes resolved, 6 motion rules limited to rare moments | Done. Not from a reel |

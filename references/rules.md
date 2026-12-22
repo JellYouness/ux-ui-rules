@@ -4,9 +4,13 @@ Living rulebook built from Instagram reels and other sources Youness supplies or
 Each rule is restated in our own words. Source IDs match `sources.md`.
 **Must** means a requirement. **Prefer** means a strong default that can yield to a stated reason.
 Unless a rule says Must, treat it as Prefer.
+Rules under **Rare moments only** are off by default. See that section for when they apply.
+Each rule's reason, do, and do-not example are in `examples.md`, under the same rule name.
 
 ## Layout, spacing, and optical alignment
 
+- **Spacing scale.** Take every margin, padding, and gap from one short scale, for example 4, 8, 12, 16, 24, 32, 48, 64px. Use the project's own scale if it has one. Values derived by formula, such as optical button padding and concentric radii, are exempt. [S17]
+- **Breakpoints follow content.** Start from the narrowest layout and add a breakpoint where the content stops fitting, not at named device sizes. Everything works at 320px wide without horizontal page scrolling, except content that needs two dimensions, such as data tables and maps. [S17]
 - **Few alignment lines.** Count the distinct lines elements align to on a screen, then move elements onto lines that already exist instead of creating new ones. Fewer alignment lines read as calmer and more organized, even when nothing is added or removed. The example sidebar dropped from 6 lines to 3. Applies to sidebars, navbars, and settings pages. [S15]
 - **Concentric corners.** For a rounded element nested inside another, set the inner radius to the outer radius minus the gap or padding between them, so the curves stay parallel. [S2, S6]
 - **Optical centering.** Center shapes by how they look, not by their bounding box. Nudge a play triangle slightly right until it looks centered in its circle. [S6]
@@ -19,6 +23,7 @@ Unless a rule says Must, treat it as Prefer.
 
 ## Typography
 
+- **Type scale.** Take font sizes from one short scale, for example 12, 14, 16, 20, 24, 32, 48px, with body text at 16px or larger. Use the project's own scale if it has one. Separate levels by size or weight clearly enough that the order is obvious. [S17]
 - **Tabular figures.** Use tabular (fixed-width) numerals for timers, counters, prices, and anything that updates live, so digits do not change width and shake the layout. [S6]
 - **Balanced headings.** Balance multi-line headings so lines have similar length instead of one full line and one orphan word. [S6]
 - **Optical kerning.** Tighten the gap between angled letter pairs such as A and V where the default spacing looks loose. [S6]
@@ -39,8 +44,8 @@ Unless a rule says Must, treat it as Prefer.
 ## Components and interaction
 
 - **Icon and text weight.** Match an icon's stroke width to the weight of the text beside it, and keep stroke thickness consistent across a row of icons. [S2, S6]
-- **Tap targets.** Make tap targets at least 44px. When the visible icon is smaller, extend the hit area, for example with a `::before` layer, without enlarging the icon. [S4]
-- **Error feedback beyond color.** For a wrong password, shake the field (translateX through 0, -10, 10, -6, 6, -3, 0px over about 360ms) in addition to the error color, so the failure is not signaled by color alone. [S3]
+- **Must: tap targets.** Make tap targets at least 44px in both directions. When the visible icon is smaller, extend the hit area, for example with a `::before` layer, without enlarging the icon. Links inside running text are exempt. [S4, S17]
+- **Must: error feedback beyond color.** Never signal an error by color alone. Pair the error color with a text message or an icon. For a wrong password, also shake the field (translateX through 0, -10, 10, -6, 6, -3, 0px over about 360ms), except under reduced motion. [S3, S17]
 - **Full-height sections.** Use `100dvh` instead of `100vh` for full-height sections, because `100vh` breaks with mobile Safari's collapsing chrome. [S2]
 - **Icons need labels.** Pair icons with a visible text label unless the icon is universally understood in context. Do not make users guess what an icon-only control does. [S9]
 - **Sticky action bar.** On long product or checkout pages, keep the main action (and price, where relevant) in a sticky bar that stays reachable while scrolling, instead of forcing a scroll back to find it. [S9]
@@ -100,10 +105,10 @@ Unless a rule says Must, treat it as Prefer.
 ## Forms, flows, and states
 
 - **Main button in one spot.** Keep the primary button in the same place across every step of a flow, full width where the layout allows, so users never hunt for Continue. [S5]
-- **Labels above inputs.** Give every field a visible, persistent label above it. Placeholder text alone is not a label, because it disappears while typing. Use the placeholder only for an example value. [S5, S16]
+- **Must: labels above inputs.** Give every field a visible, persistent label above it. Placeholder text alone is not a label, because it disappears while typing. Use the placeholder only for an example value. [S5, S16]
 - **Requirements before typing.** Show input requirements up front, before the user types, not as an error after failure. For passwords, list each rule (for example length and a number) under the field and check them off live as they are met. [S16]
 - **Name the button for its outcome.** Label the primary button with what happens when it is tapped, for example "Create account" instead of "Submit", so the result is never a guess. [S16]
-- **Errors explain the fix.** Error messages say how to fix the problem, for example the expected format, and are tied to the field with `aria-describedby`. Never show a bare "Invalid input". [S5]
+- **Must: errors explain the fix.** Error messages say how to fix the problem, for example the expected format, and are tied to the field with `aria-describedby`. Never show a bare "Invalid input". [S5]
 - **Inline validation.** Validate each field inline as the user completes it, and confirm when it is fixed, instead of waiting until submit to reveal every error at once. [S9]
 - **Total price upfront.** Show the full total, including fees and shipping where they apply, as early as possible. Do not surprise users with extra costs at the last step. [S9]
 - **Forgiving search.** Make search tolerate typos, partial words, and synonyms, and suggest close matches instead of returning a dead-end "no results" for a near miss. [S9]
@@ -129,7 +134,7 @@ Unless a rule says Must, treat it as Prefer.
 - **Layout stability / reserve space.** Reserve space up front for images and late-loading content, for example with `aspect-ratio`, so text and controls do not jump around as things load. [S12, S13]
 - **Blur-up images.** Show a blurred low-resolution version of an image first and sharpen it as the full image loads, instead of leaving an empty gap. [S12]
 - **Update the part, not the page.** When something changes, update just that list or region in place instead of reloading the whole page and losing the user's place. [S12]
-- **Undo over confirmation.** Prefer an undo option after an action, for example a toast with Undo after deleting, over a confirmation dialog before it, so people can move fast and still recover from mistakes. [S13]
+- **Undo over confirmation.** For actions that can be reversed, prefer an undo option afterwards, for example a toast with Undo after deleting, over a confirmation dialog before, so people can move fast and still recover. For actions that cannot be undone, such as deleting an account or sending money, confirm first and name exactly what will happen. [S13, S17]
 - **Labour illusion.** When work takes a moment, show it happening, for example the steps being checked or results being gathered, instead of an unexplained wait, so the result feels earned and trustworthy. Do not fake a long wait for instant work. [S13]
 
 ## Motion and micro-interactions
@@ -139,10 +144,10 @@ Unless a rule says Must, treat it as Prefer.
 - **Button press.** React the moment a button is tapped: scale it to 0.97 while pressed, for example `button:active { scale: 0.97 }` with `transition: scale 150ms ease-out`, instead of waiting for the action to complete. [S3, S4, S12]
 - **Easing by direction (slow in, slow out).** Things entering or leaving use ease-out, never ease-in. Things moving within the screen use ease-in-out, easing at both ends so movement looks natural instead of robotic. [S4, S10, S11]
 - **Custom easing curves.** Prefer a custom curve such as `cubic-bezier(0.645, 0.045, 0.355, 1)` over the built-in CSS easings. [S4]
-- **Animate transform only.** Animate `transform`, never `top` or `left`, so the browser does not repaint every frame. [S3]
+- **Transform and opacity first.** Move and scale elements with `transform`, and fade them with `opacity`. Never animate `top` or `left`, so the browser does not redo layout every frame. Three effects in this rulebook are allowed exceptions, kept brief and on small areas: accordion height, crossfade blur, and mask reveals. [S3, S17]
 - **GPU hint for shaky motion.** Add `will-change: transform` to elements whose animation stutters, so they stay on the GPU. Apply it to the animating element, not broadly. [S4]
 - **Directional steppers.** Slide the next step in from the direction of travel instead of crossfading, so forward and back feel different. [S3]
-- **Smooth accordions.** Enable `interpolate-size: allow-keywords` on `:root` so `height: auto` can animate smoothly in accordions. [S3]
+- **Smooth accordions.** Enable `interpolate-size: allow-keywords` on `:root` so `height: auto` can animate smoothly in accordions. Browsers without support open them instantly, which is an acceptable fallback. This is an allowed exception to transform and opacity first. [S3, S17]
 - **Origin awareness.** Things grow out of where they were clicked or tapped, not from an arbitrary center. Set a popover's `transform-origin` to the button that opens it, so it grows out of its trigger. Radix and Base UI expose a CSS variable for this. [S4, S10]
 - **Tooltip delay once.** Delay only the first tooltip. Once one tooltip is open, show neighboring tooltips instantly, with no delay and no animation. [S3, S4]
 - **No animation for keyboard movement.** Do not animate anything the arrow keys move, such as list or menu highlight movement. [S4]
@@ -153,7 +158,6 @@ Unless a rule says Must, treat it as Prefer.
 - **Blur-assisted crossfades.** When a crossfade still feels off, add about 2px of `filter: blur()` during it. For icon swaps, blur the outgoing icon as it fades, around `blur(4px)`. [S1, S2, S4]
 - **Stagger groups.** Stagger a group of entering items such as list rows, for example Motion's `stagger(0.07)`, bringing them in one after another instead of animating them all in unison as one block. [S4, S10, S11]
 - **Instant swap layout.** When swapping one element for another, let the new one take its place right away, for example AnimatePresence `mode="popLayout"`, instead of waiting for the old one to leave. [S4]
-- **Arced travel.** Move traveling elements along an arc, not a straight line. At the arc's peak, scale up to about 1.3 and grow the shadow, then settle back. [S4, S10, S11]
 - **Rolling numbers.** Roll changing digits like an odometer instead of swapping them instantly. [S4]
 - **Spring handoff on release.** On release of a flick or drag, hand off to a spring that keeps the release velocity, for example `animate(y, 0, { type: "spring", duration: 0.5, bounce: 0, velocity })`, instead of a fixed-duration transition. [S3]
 
@@ -161,14 +165,20 @@ Unless a rule says Must, treat it as Prefer.
 - **Expand the same element.** Grow a card into its detail view as the same object instead of replacing it with a disconnected screen, so the user keeps their place. [S1]
 - **Reveal with masks.** Reveal images and cards with a mask wipe rather than a plain fade when the reveal should feel deliberate. [S1]
 - **Frequency of use.** The more often something is used, the less it should animate. Daily tools such as a command palette open instantly. [S1, S4, S10]
+- **Interruptible motion.** Let people change their mind mid-animation, for example cancelling a button press by moving off it, instead of locking them in until the animation finishes. [S10]
+- **Exits shorter than entrances.** Make exit animations shorter than the matching entrance, so dismissing something feels snappy and gets out of the way. [S11]
+- **No bounce on everyday UI.** Keep routine dialogs and controls crisp with ease-out instead of a bouncy spring. Save bounce for rare, playful moments. [S11]
+
+### Rare moments only
+
+These are not defaults. Use one only when both are true: the moment is infrequent and worth celebrating, such as finishing onboarding or completing an order, and the product's tone is playful enough to carry it. Use at most one or two per moment. Never use them on navigation, forms, menus, dialogs, or anything people repeat daily. When unsure, leave them out. [S17]
+
 - **Exaggeration.** Exaggerate feedback at key moments so the moment lands, for example a bigger confirmation pulse than strict realism would suggest. Save it for moments that matter. [S10]
 - **Squash and stretch.** Let things squish slightly on impact and stretch in motion, so they feel physical instead of rigid. [S10, S11]
 - **Anticipation.** Add a small wind-up before a motion, signalling what is about to happen, instead of starting the main movement cold. [S10, S11]
 - **Follow-through.** Let details keep moving a beat after the main element stops, instead of everything freezing at once. [S10, S11]
 - **Secondary action.** Add a small supporting flourish that backs up the main action without competing with it. [S10]
-- **Interruptible motion.** Let people change their mind mid-animation, for example cancelling a button press by moving off it, instead of locking them in until the animation finishes. [S10]
-- **Exits shorter than entrances.** Make exit animations shorter than the matching entrance, so dismissing something feels snappy and gets out of the way. [S11]
-- **No bounce on everyday UI.** Keep routine dialogs and controls crisp with ease-out instead of a bouncy spring. Save bounce for rare, playful moments. [S11]
+- **Arced travel.** Move traveling elements along an arc, not a straight line. At the arc's peak, scale up to about 1.3 and grow the shadow, then settle back. [S4, S10, S11]
 
 ## Carousels and drag
 
@@ -177,5 +187,10 @@ Unless a rule says Must, treat it as Prefer.
 
 ## Accessibility and responsive behavior
 
-- Covered above: 44px tap targets [S4], error feedback beyond color [S3], hover effects gated to hover-capable pointers [S4], and `100dvh` for mobile full-height sections [S2].
-- Still respect `prefers-reduced-motion` and contrast requirements from general best practice where these rules are silent. If a rule above conflicts with an accessibility need, accessibility wins and the deviation is noted.
+- **Must: visible keyboard focus.** Every interactive element shows a clear `:focus-visible` indicator with at least 3:1 contrast against what surrounds it. Never remove an outline without replacing it. [S17]
+- **Must: contrast ratios.** Text has at least 4.5:1 contrast with its background, or 3:1 for large text (24px and up, or bold from about 18.7px). Icons and control boundaries needed to understand the interface have at least 3:1. Disabled controls and decoration are exempt. [S17]
+- **Must: reduced motion.** Under `prefers-reduced-motion: reduce`, replace movement, scaling, parallax, and shakes with an instant change or a short fade. Keep the feedback itself, and never hide content that waits for an animation. [S17]
+
+Also covered above: tap targets, error feedback beyond color, labels above inputs, hover effects gated to hover-capable pointers, and `100dvh` for mobile full-height sections.
+
+If any rule conflicts with an accessibility need, accessibility wins and the deviation is noted.
