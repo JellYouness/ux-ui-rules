@@ -100,7 +100,9 @@ Unless a rule says Must, treat it as Prefer.
 ## Forms, flows, and states
 
 - **Main button in one spot.** Keep the primary button in the same place across every step of a flow, full width where the layout allows, so users never hunt for Continue. [S5]
-- **Labels above inputs.** Give every field a visible label above it. Placeholder text alone is not a label, because it disappears while typing. [S5]
+- **Labels above inputs.** Give every field a visible, persistent label above it. Placeholder text alone is not a label, because it disappears while typing. Use the placeholder only for an example value. [S5, S16]
+- **Requirements before typing.** Show input requirements up front, before the user types, not as an error after failure. For passwords, list each rule (for example length and a number) under the field and check them off live as they are met. [S16]
+- **Name the button for its outcome.** Label the primary button with what happens when it is tapped, for example "Create account" instead of "Submit", so the result is never a guess. [S16]
 - **Errors explain the fix.** Error messages say how to fix the problem, for example the expected format, and are tied to the field with `aria-describedby`. Never show a bare "Invalid input". [S5]
 - **Inline validation.** Validate each field inline as the user completes it, and confirm when it is fixed, instead of waiting until submit to reveal every error at once. [S9]
 - **Total price upfront.** Show the full total, including fees and shipping where they apply, as early as possible. Do not surprise users with extra costs at the last step. [S9]

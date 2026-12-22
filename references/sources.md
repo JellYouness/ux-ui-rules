@@ -20,3 +20,4 @@ Keep entries short. Restate tips in our own words instead of storing transcripts
 | S13 | 2026-12-21 | @bendoescareer | https://www.instagram.com/reel/DgqfK1ZyOpr/ | 6 UI principles from the caption list, 4 merged with existing rules | Done. Spoken audio not transcribed |
 | S14 | 2026-12-21 | @shiv.remastered | https://www.instagram.com/reel/DhNSSvxM0gA/ | 5 toast notification rules from the caption list | Done. Spoken audio not transcribed |
 | S15 | 2026-12-21 | @charles.unemployed | https://www.instagram.com/reel/DhGbfABxDmw/ | 1 alignment-lines rule from the caption | Done. Spoken audio not transcribed |
+| S16 | 2026-12-21 | @luiginunesbiz | https://www.instagram.com/reel/DhNy1i0hlep/ | 3 form fixes from the video, 1 merged with existing rules | Done |
